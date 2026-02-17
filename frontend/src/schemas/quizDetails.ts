@@ -7,6 +7,7 @@ export const QuizQuestionSchema = z.object({
   text: z.string(),
   type: QuestionTypeSchema,
   options: z.array(z.string()).nullable().optional(),
+  answers: z.array(z.string()).nullable().optional(),
 });
 
 export const QuizDetailsSchema = z.object({

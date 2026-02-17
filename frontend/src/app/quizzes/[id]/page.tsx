@@ -49,6 +49,7 @@ function QuizDetailsPageContent() {
               text: question.text,
               type: question.type,
               options: question.options ?? undefined,
+              answers: question.answers ?? undefined,
             }}
           />
         ))}

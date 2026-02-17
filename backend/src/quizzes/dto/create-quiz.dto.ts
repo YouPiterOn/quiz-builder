@@ -4,6 +4,7 @@ import {
   IsArray,
   IsEnum,
   IsNotEmpty,
+  IsOptional,
   IsString,
   ValidateIf,
   ValidateNested,
@@ -35,6 +36,18 @@ export class CreateQuizQuestionDto {
   @ArrayMinSize(2)
   @IsString({ each: true })
   options?: string[];
+
+  @ApiProperty({
+    required: false,
+    type: [String],
+    example: ['2', '7'],
+    description: 'Accepted answer(s) for this question',
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMinSize(1)
+  @IsString({ each: true })
+  answers?: string[];
 }
 
 export class CreateQuizDto {
@@ -52,6 +65,7 @@ export class CreateQuizDto {
         text: 'Select prime numbers',
         type: QuestionType.CHECKBOX,
         options: ['2', '4', '7'],
+        answers: ['2', '7'],
       },
     ],
   })

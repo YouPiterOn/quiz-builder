@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { QuizDetails, QuizDetailsSchema } from '@/app/schemas/quizDetails';
+import { QuizDetails, QuizDetailsSchema } from '@/schemas/quizDetails';
 
 export const useQuizQuery = (quizId: number) => {
   return useQuery({

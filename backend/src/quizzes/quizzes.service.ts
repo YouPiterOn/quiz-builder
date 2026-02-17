@@ -18,6 +18,7 @@ export class QuizzesService {
         text: question.text,
         type: question.type,
         options: question.options ?? null,
+        answers: question.answers ?? null,
       })),
     });
 

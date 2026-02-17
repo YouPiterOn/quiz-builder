@@ -16,6 +16,9 @@ export class QuizQuestion {
   @Column('simple-json', { nullable: true })
   options?: string[] | null;
 
+  @Column('simple-json', { nullable: true })
+  answers?: string[] | null;
+
   @ManyToOne(() => Quiz, (quiz) => quiz.questions, { onDelete: 'CASCADE' })
   quiz: Quiz;
 }

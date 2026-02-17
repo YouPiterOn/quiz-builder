@@ -1,4 +1,4 @@
-import { QuizzesResponse, QuizzesResponseSchema } from '@/app/schemas/quizes';
+import { QuizzesResponse, QuizzesResponseSchema } from '@/schemas/quizes';
 import { useQuery } from '@tanstack/react-query';
 
 export const useQuizzesQuery = (page: number, pageSize: number) => {

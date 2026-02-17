@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useQuestionModal } from '@/app/contexts/QuestionModalContext';
+import { useQuestionModal } from '@/contexts/QuestionModalContext';
 import { Button } from '@/components/Button';
 import { QuestionCard } from '@/components/QuestionCard';
 import { QuestionFormValue } from '@/components/QuestionModalForm';
@@ -33,6 +33,7 @@ export default function CreateQuizPage() {
           text: value.text,
           type: value.type,
           options: value.options,
+          answers: value.answers,
         });
         setNextQuestionId((prev) => prev + 1);
       },
@@ -53,6 +54,7 @@ export default function CreateQuizPage() {
         text: question.text,
         type: question.type,
         options: question.options,
+        answers: question.answers,
       },
       onSubmit: async (value) => {
         updateAt(index, {
@@ -60,6 +62,7 @@ export default function CreateQuizPage() {
           text: value.text,
           type: value.type,
           options: value.options,
+          answers: value.answers,
         });
       },
       title: 'Edit question',
@@ -97,6 +100,7 @@ export default function CreateQuizPage() {
             text: question.text,
             type: question.type,
             options: question.options,
+            answers: question.answers,
           })),
         }),
       });

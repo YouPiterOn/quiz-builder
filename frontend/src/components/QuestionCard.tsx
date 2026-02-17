@@ -1,4 +1,4 @@
-import { PencilIcon, Trash2Icon } from 'lucide-react';
+import { CheckIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import { Button } from './Button';
 
 export type QuestionType = 'boolean' | 'input' | 'checkbox';
@@ -8,6 +8,7 @@ export type ReadonlyQuestion = {
   text: string;
   type: QuestionType;
   options?: string[];
+  answers?: string[];
 };
 
 type QuestionCardProps = {
@@ -44,21 +45,21 @@ export function QuestionCard({
 
       {question.type === 'boolean' ? (
         <div className="mt-3 space-y-2">
-          <OptionCard option="True" />
-          <OptionCard option="False" />
+          <OptionCard option="True" isCorrect={question.answers?.includes('true') ?? false} />
+          <OptionCard option="False" isCorrect={question.answers?.includes('false') ?? false} />
         </div>
       ) : null}
 
       {question.type === 'input' ? (
         <div className="mt-3">
-          <OptionCard option="Short text answer" />
+          <OptionCard option="Short text answer" isCorrect={question.answers?.includes('') ?? false} />
         </div>
       ) : null}
 
       {question.type === 'checkbox' ? (
         <div className="mt-3 space-y-2">
           {(question.options ?? []).map((option, optionIndex) => (
-            <OptionCard key={`${option}-${optionIndex}`} option={option} />
+            <OptionCard key={`${option}-${optionIndex}`} option={option} isCorrect={question.answers?.includes(option) ?? false} />
           ))}
         </div>
       ) : null}
@@ -81,10 +82,11 @@ export function QuestionCard({
   );
 }
 
-function OptionCard({ option }: { option: string }) {
+function OptionCard({ option, isCorrect }: { option: string, isCorrect: boolean }) {
   return (
-    <div className="rounded-md border border-border bg-background px-3 py-2 text-sm text-muted-foreground">
+    <div className="rounded-md border border-border bg-background px-3 py-2 text-sm text-muted-foreground flex items-center gap-2">
       {option}
+      {isCorrect ? <CheckIcon className="h-4 w-4" /> : null}
     </div>
   );
 }
