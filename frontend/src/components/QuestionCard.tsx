@@ -45,21 +45,34 @@ export function QuestionCard({
 
       {question.type === 'boolean' ? (
         <div className="mt-3 space-y-2">
-          <OptionCard option="True" isCorrect={question.answers?.includes('true') ?? false} />
-          <OptionCard option="False" isCorrect={question.answers?.includes('false') ?? false} />
+          <OptionCard
+            option="True"
+            isCorrect={question.answers?.includes('true') ?? false}
+          />
+          <OptionCard
+            option="False"
+            isCorrect={question.answers?.includes('false') ?? false}
+          />
         </div>
       ) : null}
 
       {question.type === 'input' ? (
         <div className="mt-3">
-          <OptionCard option="Short text answer" isCorrect={question.answers?.includes('') ?? false} />
+          <OptionCard
+            option="Short text answer"
+            isCorrect={question.answers?.includes('') ?? false}
+          />
         </div>
       ) : null}
 
       {question.type === 'checkbox' ? (
         <div className="mt-3 space-y-2">
           {(question.options ?? []).map((option, optionIndex) => (
-            <OptionCard key={`${option}-${optionIndex}`} option={option} isCorrect={question.answers?.includes(option) ?? false} />
+            <OptionCard
+              key={`${option}-${optionIndex}`}
+              option={option}
+              isCorrect={question.answers?.includes(option) ?? false}
+            />
           ))}
         </div>
       ) : null}
@@ -82,7 +95,13 @@ export function QuestionCard({
   );
 }
 
-function OptionCard({ option, isCorrect }: { option: string, isCorrect: boolean }) {
+function OptionCard({
+  option,
+  isCorrect,
+}: {
+  option: string;
+  isCorrect: boolean;
+}) {
   return (
     <div className="rounded-md border border-border bg-background px-3 py-2 text-sm text-muted-foreground flex items-center gap-2">
       {option}

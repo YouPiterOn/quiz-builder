@@ -76,9 +76,6 @@ export function QuestionModalForm({
   const [answers, setAnswers] = useState(() => getInitialAnswers(initialValue));
   const [error, setError] = useState<string | null>(null);
 
-  console.log('answers', answers);
-  console.log('options', options);
-
   function setOptionAt(index: number, value: string) {
     setOptions((prev) => {
       const next = [...prev];
@@ -234,7 +231,9 @@ export function QuestionModalForm({
         <select
           id="question-type"
           value={type}
-          onChange={(event) => handleTypeChange(event.target.value as QuestionType)}
+          onChange={(event) =>
+            handleTypeChange(event.target.value as QuestionType)
+          }
           className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
         >
           {QUESTION_TYPE_OPTIONS.map((option) => (
@@ -327,7 +326,10 @@ export function QuestionModalForm({
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
       <div className="flex items-center gap-2">
-        <Button type="submit" disabled={isSubmitting || !text.trim() || !answers.length}>
+        <Button
+          type="submit"
+          disabled={isSubmitting || !text.trim() || !answers.length}
+        >
           {submitLabel}
         </Button>
         <Button
