@@ -3,21 +3,18 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { safeEnv } from './common/utils/safe-env.util';
+import { QuizzesModule } from './quizzes/quizzes.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRoot({
-      type: 'postgres',
-      url: safeEnv('DATABASE_URL'),
+      type: 'better-sqlite3',
+      database: process.env.DATABASE_PATH ?? 'quiz-builder.sqlite',
       autoLoadEntities: true,
-      synchronize: false,
-      ssl:
-        safeEnv('DB_SSL') === 'true'
-          ? { rejectUnauthorized: false }
-          : undefined,
-    })
+      synchronize: true,
+    }),
+    QuizzesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
