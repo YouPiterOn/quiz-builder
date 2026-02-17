@@ -2,15 +2,17 @@ import { Link } from '@/components/Link';
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
-      <section className="w-full max-w-md rounded-xl border border-border bg-surface p-8 shadow-sm">
-        <h1 className="text-2xl font-semibold">Quiz Builder</h1>
-        <div className="mt-6 flex flex-col gap-3">
-          <Link href="/quizzes/create" variant="primary">
+    <main className="bg-background text-foreground">
+      <section className="w-full h-128 flex flex-col items-center justify-center">
+        <h1 className="mt-4 text-4xl font-semibold leading-tight md:text-5xl">
+          Quiz Builder
+        </h1>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/create" variant="primary">
             Create quiz
           </Link>
           <Link href="/quizzes" variant="secondary">
-            See list of quizzes
+            Browse quizzes
           </Link>
         </div>
       </section>

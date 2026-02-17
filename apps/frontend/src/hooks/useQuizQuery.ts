@@ -6,7 +6,8 @@ export const useQuizQuery = (quizId: number) => {
     queryKey: ['quiz', quizId],
     enabled: Number.isFinite(quizId) && quizId > 0,
     queryFn: async (): Promise<QuizDetails> => {
-      const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001';
+      const apiBase =
+        process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001';
       const response = await fetch(`${apiBase}/quizzes/${quizId}`);
 
       if (!response.ok) {

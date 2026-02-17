@@ -12,7 +12,12 @@ type QuizCardProps = {
   onDelete: (id: number) => Promise<void>;
 };
 
-export function QuizCard({ id, title, questionCount, onDelete }: QuizCardProps) {
+export function QuizCard({
+  id,
+  title,
+  questionCount,
+  onDelete,
+}: QuizCardProps) {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isRemoved, setIsRemoved] = useState(false);
 

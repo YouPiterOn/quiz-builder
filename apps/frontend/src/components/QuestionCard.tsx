@@ -1,3 +1,6 @@
+import { PencilIcon, Trash2Icon } from 'lucide-react';
+import { Button } from './Button';
+
 export type QuestionType = 'boolean' | 'input' | 'checkbox';
 
 export type ReadonlyQuestion = {
@@ -10,6 +13,8 @@ export type ReadonlyQuestion = {
 type QuestionCardProps = {
   question: ReadonlyQuestion;
   index?: number;
+  onEdit?: () => void;
+  onDelete?: () => void;
 };
 
 const TYPE_LABELS: Record<QuestionType, string> = {
@@ -18,7 +23,12 @@ const TYPE_LABELS: Record<QuestionType, string> = {
   checkbox: 'Checkbox',
 };
 
-export function QuestionCard({ question, index }: QuestionCardProps) {
+export function QuestionCard({
+  question,
+  index,
+  onEdit,
+  onDelete,
+}: QuestionCardProps) {
   return (
     <article className="rounded-lg border border-border bg-surface p-4 shadow-sm">
       <div className="flex items-center justify-between gap-2">
@@ -50,6 +60,21 @@ export function QuestionCard({ question, index }: QuestionCardProps) {
           {(question.options ?? []).map((option, optionIndex) => (
             <OptionCard key={`${option}-${optionIndex}`} option={option} />
           ))}
+        </div>
+      ) : null}
+
+      {onEdit || onDelete ? (
+        <div className="mt-3 flex items-center justify-end gap-2">
+          {onEdit ? (
+            <Button variant="primary" onClick={onEdit}>
+              <PencilIcon className="h-4 w-4" />
+            </Button>
+          ) : null}
+          {onDelete ? (
+            <Button variant="red" onClick={onDelete}>
+              <Trash2Icon className="h-4 w-4" />
+            </Button>
+          ) : null}
         </div>
       ) : null}
     </article>

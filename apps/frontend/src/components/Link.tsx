@@ -12,7 +12,8 @@ type AppLinkProps = PropsWithChildren<
 
 const variantClasses: Record<LinkVariant, string> = {
   primary: 'bg-primary text-primary-foreground hover:opacity-90',
-  secondary: 'border border-border bg-background text-foreground hover:bg-surface-muted',
+  secondary:
+    'border border-border bg-background text-foreground hover:bg-surface-muted',
 };
 
 export function Link({

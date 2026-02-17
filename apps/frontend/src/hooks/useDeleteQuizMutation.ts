@@ -5,7 +5,8 @@ export const useDeleteQuizMutation = () => {
 
   return useMutation({
     mutationFn: async (id: number): Promise<void> => {
-      const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001';
+      const apiBase =
+        process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:3001';
       const response = await fetch(`${apiBase}/quizzes/${id}`, {
         method: 'DELETE',
       });

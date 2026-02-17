@@ -1,9 +1,6 @@
 'use client';
 
-import {
-  QueryClient,
-  QueryClientProvider,
-} from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { QuizCard } from '@/components/QuizCard';
 import { useDeleteQuizMutation } from '@/hooks/useDeleteQuizMutation';

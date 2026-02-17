@@ -27,7 +27,10 @@ export class CreateQuizQuestionDto {
     example: ['Option A', 'Option B', 'Option C'],
     description: 'Required when type is checkbox',
   })
-  @ValidateIf((question: CreateQuizQuestionDto) => question.type === QuestionType.CHECKBOX)
+  @ValidateIf(
+    (question: CreateQuizQuestionDto) =>
+      question.type === QuestionType.CHECKBOX,
+  )
   @IsArray()
   @ArrayMinSize(2)
   @IsString({ each: true })
