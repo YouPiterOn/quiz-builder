@@ -16,19 +16,41 @@ export class QuizzesService {
       title: createQuizDto.title,
       questions: createQuizDto.questions.map((question) => ({
         text: question.text,
+        type: question.type,
+        options: question.options ?? null,
       })),
     });
 
     return this.quizRepository.save(quiz);
   }
 
-  async findAll(): Promise<Array<{ id: number; title: string; questionCount: number }>> {
-    const quizzes = await this.quizRepository.find();
-    return quizzes.map((quiz) => ({
-      id: quiz.id,
-      title: quiz.title,
-      questionCount: quiz.questions.length,
-    }));
+  async findAll(
+    page: number,
+    limit: number,
+  ): Promise<{
+    data: Array<{ id: number; title: string; questionCount: number }>;
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  }> {
+    const [quizzes, total] = await this.quizRepository.findAndCount({
+      skip: (page - 1) * limit,
+      take: limit,
+      order: { id: 'DESC' },
+    });
+
+    return {
+      data: quizzes.map((quiz) => ({
+        id: quiz.id,
+        title: quiz.title,
+        questionCount: quiz.questions.length,
+      })),
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    };
   }
 
   async findOne(id: number): Promise<Quiz> {

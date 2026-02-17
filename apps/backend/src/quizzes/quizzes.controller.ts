@@ -1,11 +1,13 @@
 import {
   Body,
   Controller,
+  DefaultValuePipe,
   Delete,
   Get,
   HttpCode,
   HttpStatus,
   Param,
+  Query,
   ParseIntPipe,
   Post,
 } from '@nestjs/common';
@@ -36,12 +38,28 @@ export class QuizzesController {
   @ApiOperation({ summary: 'List quizzes with title and question count' })
   @ApiOkResponse({
     schema: {
-      example: [{ id: 1, title: 'Math Basics', questionCount: 2 }],
+      example: {
+        data: [{ id: 1, title: 'Math Basics', questionCount: 2 }],
+        total: 12,
+        page: 1,
+        limit: 10,
+        totalPages: 2,
+      },
     },
   })
   @Get()
-  findAll(): Promise<Array<{ id: number; title: string; questionCount: number }>> {
-    return this.quizzesService.findAll();
+  findAll(
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
+  ): Promise<{
+    data: Array<{ id: number; title: string; questionCount: number }>;
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  }> {
+    const normalizedLimit = Math.min(Math.max(limit, 1), 100);
+    return this.quizzesService.findAll(page < 1 ? 1 : page, normalizedLimit);
   }
 
   @ApiOperation({ summary: 'Get full quiz details by id' })
